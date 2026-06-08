@@ -37,19 +37,7 @@ function registerUser() {
         return;
     }
 
-    // Password minimum 8 characters
-    if(password.length < 8){
-
-        button.innerHTML = "Password Min 8 Characters";
-        button.style.background = "#dc3545";
-
-        setTimeout(() => {
-            button.innerHTML = "Create Account";
-            button.style.background = "#233f7a";
-        }, 2000);
-
-        return;
-    }
+   
 
     // Confirm password validation
     if(password !== confirmPassword){
@@ -82,10 +70,21 @@ if(!emailPattern.test(email)){
 
     return;
 }
+const passwordError = document.getElementById("passwordError");
 
+passwordError.innerHTML = "";
 
+if(password.length < 8){
 
+    passwordError.innerHTML =
+        "Password must contain at least 8 characters";
 
+    setTimeout(() => {
+        passwordError.innerHTML = "";
+    }, 3000);
+
+    return;
+}
 
     button.innerHTML = "Creating Account...";
     button.disabled = true;
